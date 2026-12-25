@@ -70,8 +70,11 @@ Only actual issues encountered during execution are recorded below:
      ```text
      fatal: unable to access 'https://github.com/madhumith-tech/week1-baseline.git/': schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - The certificate chain was issued by an authority that is not trusted.
      ```
-   - **Status:** Not bypassed. Local repository was initialized with `origin` set to `https://github.com/madhumith-tech/week1-baseline.git` so the user can push once the certificate/network trust issue is resolved on their machine.
-2. **Non-fatal Jupyter `nbconvert` warnings**
+   - **Fix:** Switched Git's TLS backend per-command to OpenSSL (`git -c http.sslBackend=openssl`), which verified the GitHub certificate chain properly **without** disabling SSL verification, allowing fetch, rebase, and push to succeed.
+2. **Remote had existing commits on `main`**
+   - `origin/main` already contained `e9dd9fe` (a 38-byte UTF-16 placeholder `README.md`) and `03abb16` (a nested `week1-baseline` gitlink pointer).
+   - **Fix:** Rebased the local Week 1 commits onto `origin/main`, resolved the `README.md` add/add conflict by keeping this full report, and left the existing `week1-baseline` gitlink untouched.
+3. **Non-fatal Jupyter `nbconvert` warnings**
    - While executing the notebooks via `jupyter nbconvert --to notebook --execute --inplace`, Python printed a `MissingIDFieldWarning` (`nbformat`), a Windows `Proactor` event loop `RuntimeWarning` (`pyzmq`), and a TCP unencrypted kernel warning. All three notebooks still executed cleanly with exit code `0` and saved their outputs.
 
 ---
@@ -91,9 +94,16 @@ Only actual issues encountered during execution are recorded below:
 - [`day4_exercises.ipynb`](day4_exercises.ipynb)
 - [`screenshots/`](screenshots/)
 
-### Screenshots (Pending — to be captured and added by the student)
-No screenshots were generated or fabricated by the agent. Suggested screenshots to save inside `screenshots/` and link here:
-- `screenshots/day2_setup.png` — Terminal or Jupyter output showing Python, Git, and Jupyter versions.
-- `screenshots/day3_shopping_bill.png` — Executed `day3_basics.ipynb` showing variables/types and the shopping bill calculator output.
-- `screenshots/day4_tests.png` — Executed `day4_exercises.ipynb` showing edge-case test results (`PASS` outputs).
-- `screenshots/github_repo.png` — GitHub repository page showing all committed Week 1 files after pushing.
+### Screenshots (Real Captures via Headless Chrome)
+- [Day 2 — Environment Setup Verification](screenshots/day2_setup.png) (rendered from executed `day2_setup.ipynb`)
+- [Day 3 — Python Basics & Shopping Bill Calculator](screenshots/day3_shopping_bill.png) (rendered from executed `day3_basics.ipynb`)
+- [Day 4 — Conditions, Loops & Edge-Case Tests](screenshots/day4_tests.png) (rendered from executed `day4_exercises.ipynb`)
+- [GitHub Repository](screenshots/github_repo.png) (live page at `https://github.com/madhumith-tech/week1-baseline`)
+
+![Day 2 Setup Verification](screenshots/day2_setup.png)
+
+![Day 3 Shopping Bill Calculator](screenshots/day3_shopping_bill.png)
+
+![Day 4 Edge-Case Tests](screenshots/day4_tests.png)
+
+![GitHub Repository](screenshots/github_repo.png)
