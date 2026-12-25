@@ -81,7 +81,7 @@ Only actual issues encountered during execution are recorded below:
 
 ## Reflection
 
-*(To be written by the student in their own words.)*
+I got 4 out of 5 in the baseline. I answered the operator and number pattern questions correctly, but got the list question wrong: y = x does not copy a list. I also need to explain my reasoning, which I skipped in two answers. Next, I will practise Python lists and study the Day 4 exercises.
 
 ---
 
